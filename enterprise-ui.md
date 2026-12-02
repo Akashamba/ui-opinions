@@ -1,6 +1,6 @@
 # Enterprise UI guide
 
-Use this guide when you build or restyle the UI of an internal or enterprise tool for me. It records the choices I made during the FlySBS UI rehaul (Nov–Dec 2026). Where a rule gives a number, I approved that number. Where it doesn't, use your judgment and tell me what you picked.
+Use this guide when you build or restyle the UI of an internal or enterprise tool for me. It records choices I have made on past projects. Where a rule gives a number, I approved that number. Where it doesn't, use your judgment and tell me what you picked.
 
 ## 1. What I want overall
 
@@ -18,8 +18,8 @@ Use this guide when you build or restyle the UI of an internal or enterprise too
 - **Status colors have one meaning everywhere**: green = done or won, amber = waiting on someone, red = lost or blocked, blue = in progress. Use soft tinted backgrounds for pills and tags, not saturated fills.
 - **Text must clearly stand out from its background.** If you have to look twice to read it, the contrast is too low.
 - **Too many colors is a problem.** Remove color before adding it.
-- **No decorative backgrounds behind data screens.** Use a solid background. The FlySBS app had a 3D globe behind every page and I removed it. It came back only on the page whose content is the globe. A decorative visual belongs only on the screen where it is the data.
-- **All colors come from one place**: CSS variables in one global stylesheet (or the equivalent token file). Components never hard-code colors. Before finishing a restyle, search for hard-coded colors and inline styles. Those components are the ones that will look wrong after the change, as the "New enquiry" and assistant buttons did.
+- **No decorative backgrounds behind data screens.** Use a solid background. A decorative visual (a map, a 3D scene, a photo) belongs only on the screen where it is the data.
+- **All colors come from one place**: CSS variables in one global stylesheet (or the equivalent token file). Components never hard-code colors. Before finishing a restyle, search for hard-coded colors and inline styles. Those components are the ones that will look wrong after the change.
 
 ## 3. Buttons
 
@@ -29,7 +29,7 @@ Use this guide when you build or restyle the UI of an internal or enterprise too
 
 ## 4. Typography
 
-- **UI font**: Inter (or Geist). Do not use wide geometric display fonts such as Montserrat for body text, tables or forms.
+- **UI font**: Inter (or Geist). Do not use wide geometric display fonts for body text, tables or forms.
 - **Monospace font** (Geist Mono or JetBrains Mono) with tabular numbers for codes, IDs, times, flight numbers and amounts, so columns line up.
 - **Brand font only for the logo text**.
 - **Sentence case everywhere.** No `text-transform: uppercase` with letter-spacing on headings, labels, pills or tags. That reads as a marketing site.
@@ -38,15 +38,15 @@ Use this guide when you build or restyle the UI of an internal or enterprise too
 
 ## 5. Sidebar navigation
 
-- **Group pages by workflow.** Related pages go in one group; for example, every pricing page goes under "Pricing", not split across Sales and Operations. Put groups in the order work moves through the business.
+- **Group pages by workflow.** Related pages go in one group; don't split one area's pages across several groups. Put groups in the order work moves through the business.
 - **No subheadings under nav items.** Put that description in a tooltip instead, with the same text.
 - **Every item gets its own icon** (use `lucide-react`). Don't repeat an icon. If no icon is clearly right, show me two or three options.
 - **Space above each group header**: 20–24px.
 - **The logo area at the top and the account/sign-out area at the bottom stay fixed.** Only the list of links scrolls.
-- **Show counts for work waiting on someone**, e.g. enquiries "to price", approvals pending, orders "to confirm".
-- Make groups collapsible when the list is long (FlySBS had 29 items).
+- **Show counts for work waiting on someone**, e.g. items to review, approvals pending, orders to confirm.
+- Make groups collapsible when the list is long.
 - Give each page its own browser tab title.
-- Use names that say what the page does ("Price check", "Imported files"), not internal names.
+- Use names that say what the page does, not internal names.
 
 ## 6. Tooltips
 
@@ -68,31 +68,31 @@ Use this guide when you build or restyle the UI of an internal or enterprise too
 
 ## 8. Detail pages
 
-- **Information you can take in at a glance comes first; details come after.** Put the key facts, the next action and any warnings (such as a price below cost) at the top. Consider a sticky summary.
+- **Information you can take in at a glance comes first; details come after.** Put the key facts, the next action and any warnings at the top. Consider a sticky summary.
 - Put long breakdowns (cost details, history) in collapsed sections.
 - **Check card layouts for uneven gaps.** A tall card next to a short one leaves empty space and pushes later cards down. Balance the grid, or stack cards so no card ends with a large empty area. Check every page, not just the one where you noticed it.
-- Show related records (quote versions, enquiries, trips) as compact lists.
+- Show related records (versions, history, linked items) as compact lists.
 
 ## 9. Forms
 
 - Every form has basic validation.
 - Mark required fields.
 - Show all errors inline at once, next to their fields, not one at a time.
-- Use a type-to-search picker instead of long dropdowns (airports, customers). Search on the server as the user types.
-- Fill in what you can from what the user already typed. For example, look up the customer from a phone number.
+- Use a type-to-search picker instead of long dropdowns (long lists such as locations or customers). Search on the server as the user types.
+- Fill in what you can from what the user already typed. For example, look up an existing record from a phone number or email.
 - Remove duplicate or overlapping options.
-- Use the same term everywhere. If a term changes (FlySBS changed "Broker" to "Partner"), change it across the whole app, and tell me if the value comes from the backend or the data.
+- Use the same term everywhere. If a term changes, change it across the whole app, and tell me if the value comes from the backend or the data.
 
 ## 10. Numbers, dates and IDs
 
 - One money format, one date format, one time format and one ID style across the whole app, all from one shared formatting helper.
-- FlySBS used full rupee amounts (`₹21,33,000`), `6 Mar 2026` for dates, `13 Nov, 14:05 IST` for timestamps, and the `ENQ-000037` style everywhere. For a new project, pick one of each and tell me.
+- Prefer full amounts over abbreviations in tables, unambiguous dates (`6 Mar 2026`), timestamps with a time zone (`13 Nov, 14:05 IST`), and one prefixed, zero-padded ID style (`ABC-000037`). Pick one of each and tell me.
 
 ## 11. Home page and queues
 
 - The home page is a working page that shows counts of what needs action, not a placeholder or a welcome screen.
-- Where people work through a queue (approvals, orders), let them act from the list: Approve / Send back buttons on each card. Label exactly which figure or item they are approving.
-- Slow screens are a UI problem. Fetch in bulk instead of one request per row (FlySBS approvals went from 11s toward under 1s that way).
+- Where people work through a queue, let them act from the list: Approve / Send back buttons on each card. Label exactly which figure or item they are approving.
+- Slow screens are a UI problem. Fetch in bulk instead of one request per row.
 
 ## 12. Motion
 
@@ -123,7 +123,7 @@ Animations should be consistent across the app and short. Define these variables
 
 Quotes, invoices and other documents that leave the company:
 - Fold internal margins into the line items. Don't show them separately.
-- Show tax (GST) once.
+- Show tax once.
 - Show one total, not a range plus a fixed total.
 - Fill in the company contact details. Don't leave blanks.
 
@@ -140,7 +140,7 @@ Quotes, invoices and other documents that leave the company:
 
 ## Appendix: starting tokens
 
-A light, Linear-style token set from the FlySBS rehaul. Replace the two brand colors with the new project's colors and keep the rest.
+A light, Linear-style token set. Replace the two brand colors with the new project's colors and keep the rest.
 
 ```css
 :root {
@@ -157,11 +157,11 @@ A light, Linear-style token set from the FlySBS rehaul. Replace the two brand co
   --hover: rgba(28, 29, 33, 0.06);
 
   /* Brand: replace per project */
-  --accent: #5b2b82;       /* primary buttons, focus, active nav */
+  --accent: #4f46e5;       /* REPLACE with brand color: primary buttons, focus, active nav */
   --accent-ink: #ffffff;
-  --accent-soft: #f2ecf7;  /* focus ring, selected background */
-  --accent-2: #c9963f;     /* badges and logo only */
-  --accent-2-soft: #faf2e2;
+  --accent-soft: #eef0fd;  /* focus ring, selected background */
+  --accent-2: #b7862f;     /* REPLACE with second brand color: badges and logo only */
+  --accent-2-soft: #f8f1e3;
 
   /* Status: same meaning everywhere */
   --ok: #1d7f48;    --ok-soft: #e6f4ec;     /* done, won */
